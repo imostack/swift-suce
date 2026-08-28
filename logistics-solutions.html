@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Logistics Solutions - Sucexpress</title>
+    <meta name="description" content="End-to-end logistics solutions for domestic and international shipping. Ship your goods across Nigeria, to Canada, UK, USA, and worldwide with Sucexpress.">
+    <meta name="keywords" content="international shipping Nigeria, cross-border logistics, freight forwarding Nigeria, shipping to USA, shipping to UK, shipping to Canada, domestic logistics Nigeria">
+    <meta name="author" content="Sucexpress">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="canonical" href="https://sucexpress.com/logistics-solutions" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Logistics Solutions - Sucexpress">
+    <meta property="og:description" content="Ship your goods domestically across Nigeria or internationally to Canada, UK, USA and beyond.">
+    <meta property="og:url" content="https://sucexpress.com/logistics-solutions">
+    <meta property="og:image" content="https://sucexpress.com/img/logistics-solutions-og.jpg">
+    
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Logistics Solutions - Sucexpress">
+    <meta name="twitter:description" content="Domestic and international logistics solutions across Nigeria and worldwide.">
+    <meta name="twitter:image" content="https://sucexpress.com/img/logistics-solutions-og.jpg">
+    <meta name="twitter:url" content="https://sucexpress.com/logistics-solutions">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/form.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="sucexpress-nav" id="mainNav">
+  <div class="container">
+    <div class="nav-content">
+      <!-- BRAND -->
+        <div class="nav-brand">
+          <a href="https://sucexpress.com" class="navbar-brand d-flex align-items-center">
+            <img 
+              src="https://sucexpress.com/sucexpress-logo.png"
+                 alt="Sucexpress"
+                 height="40"
+                 class="brand-icon"
+                  />
+                </a>
+         </div>
+
+      <!-- DESKTOP NAV LINKS -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Download App</a></li>
+        <li><a href="#" id="registerDriverLink">Register as Driver</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+
+      <!-- HAMBURGER -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Dialog Overlay -->
+<div class="dialog-overlay" id="driverDialog">
+  <div class="dialog-box">
+    <!-- Dialog Header -->
+    <div class="dialog-header">
+      <h2 class="dialog-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+        </svg>
+        Register as Driver
+      </h2>
+      <button class="close-btn" id="closeDialog" aria-label="Close dialog">×</button>
+    </div>
+
+    <!-- Dialog Body -->
+    <div class="dialog-body">
+      <form id="driverForm">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+234 XXX XXX XXXX">
+        </div>
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select id="vehicleType" name="vehicleType" required>
+            <option value="">Select vehicle type</option>
+            <option value="flatbed">Flat bed</option>
+            <option value="lowbed">Low bed</option>
+            <option value="tanker">Tanker Truck</option>
+            <option value="box">Box Truck</option>
+            <option value="reefer">Reefer</option>
+            <option value="hauler">Heavy Hauler</option>
+            <option value="tons">30-45 Tons Truck</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="licenseNumber">Driver's License Number *</label>
+          <input type="text" id="licenseNumber" name="licenseNumber" required placeholder="Enter license number">
+        </div>
+        <div class="form-group">
+          <label for="experience">Years of Driving Experience *</label>
+          <input type="number" id="experience" name="experience" required min="0" placeholder="Years">
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" placeholder="Enter your full address"></textarea>
+        </div>
+      </form>
+    </div>
+
+    <!-- Dialog Footer -->
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+      <button type="submit" form="driverForm" class="btn btn-primary">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <h1>Complete Logistics Solutions</h1>
+    <p>Ship anywhere in Nigeria or across borders to USA, Canada, UK, and beyond. Your trusted partner for domestic and international freight forwarding with seamless customs clearance and door-to-door delivery.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btns-primary">Get a Free Quote</a>
+      <a href="#how-it-works" class="btn btns-secondary">Track Shipment</a>
+    </div>
+  </div>
+</section>
+
+<!-- Overview Section -->
+<section class="overview-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Why Choose Our Logistics Solutions?</h2>
+      <p>From Lagos to London, Port Harcourt to Portland – we move your cargo anywhere, anytime.</p>
+    </div>
+    <div class="overview-content">
+      <div class="overview-card">
+        <h3>🌍 Global Network</h3>
+        <p>Ship to over 180 countries worldwide including USA, Canada, UK, Europe, Asia, and beyond. Our extensive network of partners ensures your cargo reaches any destination safely and on time.</p>
+      </div>
+      <div class="overview-card">
+        <h3>🇳🇬 Domestic Expertise</h3>
+        <p>Comprehensive coverage across all 36 Nigerian states. From Lagos to Abuja, Port Harcourt to Kano, we deliver to every corner of Nigeria with speed and reliability.</p>
+      </div>
+      <div class="overview-card">
+        <h3>📦 End-to-End Service</h3>
+        <p>Complete logistics management from pickup to final delivery. We handle customs clearance, documentation, warehousing, and last-mile delivery so you can focus on your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Our Logistics Capabilities</h2>
+      <p>Comprehensive solutions for all your shipping needs</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="features-icon">✈️</div>
+        <h3>Air Freight</h3>
+        <p>Fast international shipping via air cargo. Get your goods to USA, UK, Canada, and worldwide within days with our express air freight services.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🚢</div>
+        <h3>Sea Freight</h3>
+        <p>Cost-effective ocean shipping for large volumes. Full container load (FCL) and less than container load (LCL) options available for international shipping.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🚛</div>
+        <h3>Road Freight</h3>
+        <p>Reliable domestic trucking across Nigeria. Interstate deliveries from Lagos, Abuja, Port Harcourt, and all major cities nationwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">📋</div>
+        <h3>Customs Clearance</h3>
+        <p>Expert customs brokerage services for import and export. We handle all documentation, duties, and regulatory compliance for smooth clearance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🏢</div>
+        <h3>Warehousing</h3>
+        <p>Secure storage facilities across Nigeria and international hubs. Temperature-controlled options available for sensitive cargo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">📍</div>
+        <h3>Last-Mile Delivery</h3>
+        <p>Door-to-door delivery service ensuring your cargo reaches the final destination safely, whether in Nigeria or internationally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- International Shipping Routes Section -->
+<section class="overview-section" style="background: white;">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Popular International Routes</h2>
+      <p>We connect Nigeria to the world's major markets</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="features-icon">🇺🇸</div>
+        <h3>Nigeria ↔ USA</h3>
+        <p>Regular shipments to New York, Houston, Los Angeles, Chicago, and all major US cities. Air and sea freight options available.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🇬🇧</div>
+        <h3>Nigeria ↔ UK</h3>
+        <p>Direct routes to London, Manchester, Birmingham. Fast customs clearance with our UK-based partners for quick delivery.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🇨🇦</div>
+        <h3>Nigeria ↔ Canada</h3>
+        <p>Shipping to Toronto, Vancouver, Montreal, and across Canada. Specialized handling for temperature-sensitive goods.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🇪🇺</div>
+        <h3>Nigeria ↔ Europe</h3>
+        <p>Regular services to Germany, France, Netherlands, Italy, Spain and other European countries via major ports and airports.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🇨🇳</div>
+        <h3>Nigeria ↔ Asia</h3>
+        <p>Direct shipping to China, India, UAE, and Asian markets. Competitive rates for manufacturing imports and exports.</p>
+      </div>
+      <div class="feature-card">
+        <div class="features-icon">🌍</div>
+        <h3>Nigeria ↔ Africa</h3>
+        <p>Pan-African logistics connecting Nigeria to Ghana, Kenya, South Africa, and across the continent with land and air freight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="hiw-section">
+  <div class="container">
+    <div class="hiw-header">
+      <div class="hiw-subtitle">SIMPLE & EFFICIENT</div>
+      <h2 class="hiw-title">How International Shipping Works</h2>
+      <p class="hiw-description">From booking to delivery, we handle every step of your international or domestic shipment.</p>
+    </div>
+
+    <div class="hiw-steps-wrapper">
+      <div class="row">
+        <!-- Step 1 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step1">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">01</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9l2 2l4-4"/></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Request Quote</h3>
+              <p class="hiw-step-description">Share your shipment details - origin, destination, cargo type, and timeline. Get instant competitive quotes.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient1" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step2">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">02</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2"/></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Book & Document</h3>
+              <p class="hiw-step-description">Confirm booking and submit required documents. We handle customs paperwork and regulatory compliance.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient2" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step3">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">03</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Pickup & Transit</h3>
+              <p class="hiw-step-description">We collect your cargo and transport via air, sea, or land. Track your shipment in real-time throughout transit.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient3" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step4">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">04</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Customs & Delivery</h3>
+              <p class="hiw-step-description">We clear customs and deliver to the final destination. Receive instant notification upon successful delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hiw-flow-line"></div>
+    </div>
+
+    <div class="hiw-cta">
+      <button class="hiw-cta-button">Get Your Free Quote Now</button>
+      <p class="hiw-cta-note">Fast response • Expert advice • Competitive rates</p>
+    </div>
+  </div>
+
+  <div class="hiw-bg-circle hiw-bg-circle-1"></div>
+  <div class="hiw-bg-circle hiw-bg-circle-2"></div>
+  <div class="hiw-bg-pattern"></div>
+</section>
+
+<!-- Testimonials/Social Proof Section -->
+<section class="overview-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Trusted by Businesses Worldwide</h2>
+      <p>Join thousands of satisfied customers shipping with confidence</p>
+    </div>
+    <div class="overview-content">
+      <div class="overview-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>"Sucexpress handled our shipment from Lagos to London flawlessly. Customs clearance was smooth, and delivery was on time. Highly recommended for international shipping!"</p>
+        <p style="font-weight: 600; margin-top: 1rem;">- Adebayo O., Import/Export Business</p>
+      </div>
+      <div class="overview-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>"We ship electronics from Nigeria to Canada monthly. Sucexpress provides the best rates and their tracking system gives us peace of mind throughout the journey."</p>
+        <p style="font-weight: 600; margin-top: 1rem;">- Chioma N., E-commerce Store Owner</p>
+      </div>
+      <div class="overview-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>"Fast domestic deliveries across Nigeria and reliable international shipping to the USA. Their customer service is exceptional and they handle all the paperwork."</p>
+        <p style="font-weight: 600; margin-top: 1rem;">- Michael T., Manufacturing Company</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Ship Your Cargo?</h2>
+    <p>Whether you're shipping across Nigeria or internationally to USA, UK, Canada, or beyond - we've got you covered</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btns-primary">Get Instant Quote</a>
+      <a href="#" class="btn btns-secondary">Talk to an Expert</a>
+    </div>
+    <p style="margin-top: 2rem; font-size: 1.1rem; opacity: 0.9;">📞 Call us: +234 (0) 906 614 5864 | 📧 Email: logistics@sucexpress.ng</p>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer id="footer-section" class="footer-wrapper">
+  <div class="footer-container">
+    <div class="footer-top-section">
+      <div class="footer-brand-area">
+       <div class="footer-logo">
+  <a href="https://sucexpress.com" class="footer-logo-link">
+    <img
+      src="https://sucexpress.com/sucexpress-logo-light.png"
+      alt="Sucexpress"
+      height="42"
+      class="footer-brand-logo"
+    />
+  </a>
+</div>
+
+        <p class="footer-brand-description">Leading the future of logistics with innovative freight solutions, trusted leasing options, and seamless delivery across Nigeria.</p>
+        
+        <div class="footer-social-section">
+          <div class="social-title">Follow Us</div>
+          <div class="footer-social-links">
+            <a href="#" class="social-link" aria-label="X (formerly Twitter)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2H21.6l-7.36 8.41L22.8 22h-6.78l-5.3-6.94L4.96 22H1.6l7.88-9.01L1.2 2h6.95l4.78 6.29L18.244 2z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></g></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"/></g></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-newsletter-area">
+        <h3 class="newsletter-title">Stay Updated</h3>
+        <p class="newsletter-description">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <div class="newsletter-input-wrapper">
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-submit-btn">
+              <span>Subscribe</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-links-section">
+      <div class="footer-links-grid">
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Product</h4>
+           <ul class="footer-link-list">
+            <li><a href="freight-hailing" class="footer-link">Freight Hailing</a></li>
+            <li><a href="vehicle-leasing" class="footer-link">Vehicle Leasing</a></li>
+            <li><a href="logistics-solutions" class="footer-link">Logistics Solutions</a></li>
+            <li><a href="supply-chain" class="footer-link">Supply Chain</a></li>
+            <li><a href="fleet-management" class="footer-link">Fleet Management</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Company</h4>
+          <ul class="footer-link-list">
+            <li><a href="about" class="footer-link">About Us</a></li>
+            <li><a href="blog" class="footer-link">Blog</a></li>
+            <li><a href="careers" class="footer-link">Careers</a></li>
+            <li><a href="press" class="footer-link">Press</a></li>
+            <li><a href="partners" class="footer-link">Partners</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Support</h4>
+          <ul class="footer-link-list">
+            <li><a href="help-center" class="footer-link">Help Center</a></li>
+            <li><a href="contact" class="footer-link">Contact Us</a></li>
+            <li><a href="frequently-asked-questions" class="footer-link">FAQ</a></li>
+            <li><a href="documentation" class="footer-link">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Legal</h4>
+          <ul class="footer-link-list">
+             <li><a href="privacy-notice" class="footer-link">Privacy Notice</a></li>
+            <li><a href="privacy-notice" class="mobile-app-privacy-policy">App Privacy</a></li>
+            <li><a href="terms-of-service" class="footer-link">Terms of Service</a></li>
+            <li><a href="cookie-policy" class="footer-link">Cookie Policy</a></li>
+            <li><a href="compliance" class="footer-link">Compliance</a></li>
+            <li><a href="licenses" class="footer-link">Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright-text">&copy;<script>document.write(new Date().getFullYear());</script> Swift Suce Africa Limited. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="https://appguts.com" class="footer-bottom-link">Designed by App Guts Limited</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-decoration-1"></div>
+  <div class="footer-decoration-2"></div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top-btn" aria-label="Back to top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+</button>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

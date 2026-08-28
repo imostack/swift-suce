@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <title>Sucexpress</title>
+<meta name="description" content="Sucexpress is Nigeria’s smart freight and truck-hailing platform. Book trucks on-demand, connect with verified drivers, track deliveries in real time, and move cargo seamlessly across Nigeria.">
+
+<meta name="keywords" content="Sucexpress, truck hailing Nigeria, logistics app Nigeria, freight booking app, haulage services Nigeria, on-demand trucks, logistics platform Africa, supply chain technology, last-mile delivery Nigeria">
+
+<meta name="author" content="Sucexpress">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="canonical" href="https://sucexpress.com" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sucexpress | Nigeria’s Smart Freight & Truck-Hailing Platform">
+<meta property="og:description" content="Book trucks like Uber. Sucexpress connects you with verified drivers, real-time tracking, and fast, reliable freight delivery across Nigeria.">
+<meta property="og:url" content="https://sucexpress.com">
+<meta property="og:image" content="https://sucexpress.com/img/sucexpress-og.jpg">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sucexpress | Smart Freight & Truck Booking in Nigeria">
+<meta name="twitter:description" content="On-demand truck booking, verified drivers, and real-time cargo tracking. Move freight smarter with Sucexpress.">
+<meta name="twitter:image" content="https://sucexpress.com/img/sucexpress-og.jpg">
+<meta name="twitter:url" content="https://sucexpress.com">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet">
+
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/form.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation -->
+  <nav class="sucexpress-nav" id="mainNav">
+    <div class="container">
+      <div class="nav-content">
+
+        <!-- BRAND -->
+        <div class="nav-brand">
+          <a href="https://sucexpress.com" class="navbar-brand d-flex align-items-center">
+            <img 
+              src="https://sucexpress.com/sucexpress-logo.png"
+                 alt="Sucexpress"
+                 height="40"
+                 class="brand-icon"
+                  />
+                </a>
+
+         </div>
+
+        <!-- DESKTOP NAV LINKS -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#">Download App</a></li>
+          <li><a href="#" id="registerDriverLink">Register as Driver</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+
+        <!-- HAMBURGER -->
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dialog Overlay -->
+  <div class="dialog-overlay" id="driverDialog">
+    <div class="dialog-box">
+      
+      <!-- Dialog Header -->
+      <div class="dialog-header">
+        <h2 class="dialog-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+          </svg>
+          Register as Driver
+        </h2>
+        <button class="close-btn" id="closeDialog" aria-label="Close dialog">×</button>
+      </div>
+
+      <!-- Dialog Body -->
+      <div class="dialog-body">
+        <form id="driverForm">
+          
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+234 XXX XXX XXXX">
+          </div>
+
+          <div class="form-group">
+            <label for="vehicleType">Vehicle Type *</label>
+            <select id="vehicleType" name="vehicleType" required>
+              <option value="">Select vehicle type</option>
+              <option value="motorcycle">Flat bed</option>
+              <option value="car">Low bed</option>
+              <option value="van">Tanker Truck</option>
+              <option value="truck">Box Truck</option>
+              <option value="truck">Reefer</option>
+              <option value="truck">Heavy Hauler</option>
+              <option value="truck">30-45 Tons Truck</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="licenseNumber">Driver's License Number *</label>
+            <input type="text" id="licenseNumber" name="licenseNumber" required placeholder="Enter license number">
+          </div>
+
+          <div class="form-group">
+            <label for="experience">Years of Driving Experience *</label>
+            <input type="number" id="experience" name="experience" required min="0" placeholder="Years">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Enter your full address"></textarea>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Dialog Footer -->
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+        <button type="submit" form="driverForm" class="btn btn-primary">Submit Application</button>
+      </div>
+
+    </div>
+  </div>
+
+
+<!-- Hero Section -->
+<section class="sucexpress-hero" id="heroSection">
+  <div class="hero-background">
+    <div class="gradient-overlay"></div>
+    <div class="hero-image" style="background-image: url('https://images.pexels.com/photos/93398/pexels-photo-93398.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');"></div>
+  </div>
+  
+  <div class="container">
+    <div class="row align-items-center hero-row">
+      <!-- Left Content -->
+      <div class="col-lg-6 col-md-12 hero-content-wrapper">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            <span>Nigeria's Smart Freight Platform</span>
+          </div>
+          
+          <h1 class="hero-title">
+            The Future of 
+            <span class="title-gradient">African Logistics</span>
+          </h1>
+          
+          <p class="hero-description">
+            Book trucks on-demand, just like Uber. Connect with verified drivers instantly, track your cargo in real-time, and transform your freight delivery experience across Nigeria.
+          </p>
+          
+          <div class="hero-features">
+            <div class="feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+              <span>Verified Drivers</span>
+            </div>
+            <div class="feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></g></svg>
+              <span>Real-Time Tracking</span>
+            </div>
+            <div class="feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              <span>Instant Booking</span>
+            </div>
+          </div>
+          
+          <div class="hero-cta">
+            <button class="cta-primary" id="downloadBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>
+              <span>Download App</span>
+            </button>
+            
+            <div class="app-badges">
+              <a href="#" class="app-badge google-play" aria-label="Download on Google Play">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                <div class="badge-text">
+                  <span class="badge-small">GET IT ON</span>
+                  <span class="badge-large">Google Play</span>
+                </div>
+              </a>
+              
+              <a href="#" class="app-badge app-store" aria-label="Download on App Store">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6.528V3a1 1 0 0 1 1-1h0"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10a3 3 0 0 0 3.648.648a5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></g></svg>
+                <div class="badge-text">
+                  <span class="badge-small">Download on the</span>
+                  <span class="badge-large">App Store</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">1K+</div>
+              <div class="stat-label">Active Drivers</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">5K+</div>
+              <div class="stat-label">Deliveries</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">4.8★</div>
+              <div class="stat-label">Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Visual -->
+      <div class="col-lg-6 col-md-12 hero-visual-wrapper">
+        <div class="hero-visual">
+          <div class="visual-card">
+            <img src="https://images.pexels.com/photos/16023092/pexels-photo-16023092.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Modern logistics truck" class="visual-image">
+            <div class="visual-overlay"></div>
+          </div>
+          
+          <div class="floating-card truck-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg>
+            <div class="card-content">
+              <div class="card-title">Truck En Route</div>
+              <div class="card-subtitle">Arriving in 12 mins</div>
+            </div>
+          </div>
+          
+          <div class="floating-card phone-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g></svg>
+            <div class="card-content">
+              <div class="card-title">Live Tracking</div>
+              <div class="card-subtitle">GPS Enabled</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Decorative Elements -->
+  <div class="hero-decoration decoration-1"></div>
+  <div class="hero-decoration decoration-2"></div>
+  <div class="hero-decoration decoration-3"></div>
+</section>
+
+
+<section class="hiw-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="hiw-header">
+      <div class="hiw-subtitle">SIMPLE & EFFICIENT</div>
+      <h2 class="hiw-title">How Sucexpress Works</h2>
+      <p class="hiw-description">Get your freight moving in four easy steps. Our platform connects you with verified drivers and logistics partners for seamless delivery.</p>
+    </div>
+
+    <!-- Steps Container -->
+    <div class="hiw-steps-wrapper">
+      <div class="row">
+        <!-- Step 1 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step1">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">01</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7L12 12l8.71-5M7.5 4.27l9 5.15"/></g></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Request a Truck</h3>
+              <p class="hiw-step-description">Enter your freight details, pickup location, and delivery destination in minutes.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient1" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step2">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">02</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Get Quotes</h3>
+              <p class="hiw-step-description">Receive competitive bids from verified drivers and logistics partners instantly.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient2" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step3">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">03</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Choose & Book</h3>
+              <p class="hiw-step-description">Compare offers, select the best match, and confirm your booking with one click.</p>
+            </div>
+            <div class="hiw-step-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+                <path d="M1 12H59M59 12L47 1M59 12L47 23" stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient3" x1="1" y1="12" x2="59" y2="12">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="hiw-step" id="step4">
+            <div class="hiw-step-number">
+              <span class="hiw-number-text">04</span>
+              <div class="hiw-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg>
+              </div>
+            </div>
+            <div class="hiw-step-content">
+              <h3 class="hiw-step-title">Track & Deliver</h3>
+              <p class="hiw-step-description">Monitor your shipment in real-time and enjoy seamless delivery to destination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Flow Line (Desktop Only) -->
+      <div class="hiw-flow-line"></div>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="hiw-cta">
+      <button class="hiw-cta-button">Get Started Now</button>
+      <p class="hiw-cta-note">No credit card required • Free to post loads</p>
+    </div>
+  </div>
+
+  <!-- Background Decorations -->
+  <div class="hiw-bg-circle hiw-bg-circle-1"></div>
+  <div class="hiw-bg-circle hiw-bg-circle-2"></div>
+  <div class="hiw-bg-pattern"></div>
+</section>
+
+<section class="why-sucexpress-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <div class="header-accent-line"></div>
+      <h2 class="section-title">Why Choose <span class="title-highlight">Sucexpress</span></h2>
+      <p class="section-subtitle">Experience logistics excellence powered by innovation, reliability, and unmatched service across Africa</p>
+    </div>
+
+    <!-- Benefits Grid -->
+    <div class="benefits-grid">
+      <!-- Benefit Card 1 -->
+      <div class="benefit-card" data-benefit="1">
+        <div class="card-background-effect"></div>
+        <div class="icon-wrapper icon-lightning">
+          <div class="icon-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12l-3 5h4l-3 5"/></g></svg>
+        </div>
+        <h3 class="benefit-title">Reliable & Fast</h3>
+        <p class="benefit-description">Lightning-quick response times with dependable service you can count on. We prioritize speed without compromising quality.</p>
+        <div class="card-corner-accent"></div>
+      </div>
+
+      <!-- Benefit Card 2 -->
+      <div class="benefit-card" data-benefit="2">
+        <div class="card-background-effect"></div>
+        <div class="icon-wrapper icon-wallet">
+          <div class="icon-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g></svg>
+        </div>
+        <h3 class="benefit-title">Affordable Pricing</h3>
+        <p class="benefit-description">Competitive rates with complete transparency. No hidden fees, just honest pricing that respects your budget.</p>
+        <div class="card-corner-accent"></div>
+      </div>
+
+      <!-- Benefit Card 3 -->
+      <div class="benefit-card" data-benefit="3">
+        <div class="card-background-effect"></div>
+        <div class="icon-wrapper icon-smartphone">
+          <div class="icon-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g></svg>
+        </div>
+        <h3 class="benefit-title">Technology-Driven</h3>
+        <p class="benefit-description">Modern app with real-time tracking at your fingertips. Intuitive interface designed for seamless user experience.</p>
+        <div class="card-corner-accent"></div>
+      </div>
+
+      <!-- Benefit Card 4 -->
+      <div class="benefit-card" data-benefit="4">
+        <div class="card-background-effect"></div>
+        <div class="icon-wrapper icon-globe">
+          <div class="icon-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></g></svg>
+        </div>
+        <h3 class="benefit-title">Pan-African Network</h3>
+        <p class="benefit-description">Extensive cross-border capabilities with comprehensive coverage across the African continent. Your gateway to Africa.</p>
+        <div class="card-corner-accent"></div>
+      </div>
+
+      <!-- Benefit Card 5 -->
+      <div class="benefit-card" data-benefit="5">
+        <div class="card-background-effect"></div>
+        <div class="icon-wrapper icon-headset">
+          <div class="icon-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></g></svg>
+        </div>
+        <h3 class="benefit-title">24/7 Support</h3>
+        <p class="benefit-description">Round-the-clock customer support ready to assist you. We're always here when you need us, day or night.</p>
+        <div class="card-corner-accent"></div>
+      </div>
+    </div>
+
+    <!-- Trust Badge -->
+    <div class="trust-badge">
+      <div class="trust-badge-content">
+        <div class="trust-stat">
+          <span class="stat-number">10K+</span>
+          <span class="stat-label">Active Users</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-stat">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Cities Covered</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-stat">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Satisfaction Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative Background Elements -->
+  <div class="bg-decoration bg-decoration-1"></div>
+  <div class="bg-decoration bg-decoration-2"></div>
+  <div class="bg-decoration bg-decoration-3"></div>
+</section>
+
+<section class="dual-callout-section">
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- For Businesses Column -->
+      <div class="col-lg-6">
+        <div class="callout-card business-card">
+          <div class="card-background">
+            <img src="https://images.pexels.com/photos/6169053/pexels-photo-6169053.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Business logistics" class="bg-image">
+            <div class="card-overlay business-overlay"></div>
+          </div>
+          
+          <div class="card-content">
+            <div class="icon-wrapper business-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></svg>
+            </div>
+            
+            <h2 class="card-headline">For Businesses</h2>
+            
+            <div class="card-features">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7L12 12l8.71-5M7.5 4.27l9 5.15"/></g></svg>
+                </div>
+                <span>Streamlined Shipping</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9l-5 5l-4-4l-3 3"/></g></svg>
+                </div>
+                <span>Real-Time Analytics</span>
+              </div>
+            </div>
+            
+            <p class="card-description">
+              Transform your logistics operations with Sucexpress. Whether you're an e-commerce powerhouse or enterprise-level shipper, we provide intelligent routing, automated dispatching, and comprehensive tracking that scales with your business. Reduce costs, increase delivery speed, and delight your customers.
+            </p>
+            
+            <button class="cta-button business-cta" id="businessCTA">
+              <span class="btn-text"><a href="freight-hailing.html">Learn More</a></span>
+              <span class="btn-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+              </span>
+            </button>
+            
+            <div class="accent-shape business-shape"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- For Drivers Column -->
+      <div class="col-lg-6">
+        <div class="callout-card driver-card">
+          <div class="card-background">
+            <img src="https://images.pexels.com/photos/7540490/pexels-photo-7540490.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Professional truck driver" class="bg-image">
+            <div class="card-overlay driver-overlay"></div>
+          </div>
+          
+          <div class="card-content">
+            <div class="icon-wrapper driver-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg>
+            </div>
+            
+            <h2 class="card-headline">For Drivers</h2>
+            
+            <div class="card-features">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <span class="currency-icon">₦</span>
+                </div>
+                <span>Maximize Earnings</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9l-5 5l-4-4l-3 3"/></g></svg>
+                </div>
+                <span>Flexible Schedule</span>
+              </div>
+            </div>
+            
+            <p class="card-description">
+              Take control of your driving career with Sucexpress. Access high-paying routes, choose your own schedule, and build a sustainable business on your terms. Our driver-first platform provides instant payments, transparent pricing, and the support you need to succeed on the road.
+            </p>
+            
+            <button class="cta-button driver-cta" id="driverCTA">
+              <span class="btn-text">Join as Driver</span>
+              <span class="btn-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+              </span>
+            </button>
+            
+            <div class="accent-shape driver-shape"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sucexpress-app-download-section">
+  <div class="container">
+    <!-- Animated Background Elements -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    
+    <div class="row align-items-center">
+      <!-- Left Content Column -->
+      <div class="col-lg-6 download-content-col">
+        <div class="download-content">
+          <!-- Badge with icon -->
+          <div class="badge-pill-custom">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>
+            <span>Available Now</span>
+          </div>
+          
+          <h2 class="download-headline">
+            Download <span class="gradient-text">Sucexpress</span> Today
+          </h2>
+          
+          <p class="download-description">
+            Experience seamless logistics at your fingertips. Join millions of users who trust Sucexpress for fast, reliable delivery services. Download now and get your first delivery at a special rate!
+          </p>
+          
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></svg>
+              <div>
+                <div class="stat-number">5M+</div>
+                <div class="stat-label">Active Users</div>
+              </div>
+            </div>
+            
+            <div class="stat-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>
+              <div>
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">App Rating</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Features List -->
+          <ul class="features-list">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+              <span>Real-time tracking & notifications</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+              <span>Secure & fast payment options</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+              <span>24/7 customer support</span>
+            </li>
+          </ul>
+          
+          <!-- App Store Buttons -->
+          <div class="app-buttons-wrapper">
+            <a href="#" class="app-store-button apple-button">
+              <div class="button-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                  <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                </svg>
+              </div>
+              <div class="button-text">
+                <span class="button-subtitle">Download on the</span>
+                <span class="button-title">App Store</span>
+              </div>
+            </a>
+            
+            <a href="#" class="app-store-button google-button">
+              <div class="button-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                </svg>
+              </div>
+              <div class="button-text">
+                <span class="button-subtitle">Get it on</span>
+                <span class="button-title">Google Play</span>
+              </div>
+            </a>
+          </div>
+          
+          <div class="urgency-text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></svg>
+            <span>Download today and get <strong>20% off</strong> your first delivery!</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Phone Mockup Column -->
+      <div class="col-lg-6 phone-mockup-col">
+        <div class="phone-mockup-wrapper">
+          <!-- Decorative circles -->
+          <div class="deco-circle circle-1"></div>
+          <div class="deco-circle circle-2"></div>
+          
+          <!-- Phone Mockup Frame -->
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <img src="https://sucexpress.com/mobile-ui.png" alt="Sucexpress App Interface" class="phone-screenshot">
+            </div>
+            <div class="phone-home-button"></div>
+          </div>
+          
+          <!-- Floating Feature Cards -->
+          <div class="floating-card card-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+            <div>
+              <div class="card-title">Fast Delivery</div>
+              <div class="card-subtitle">In 30 mins</div>
+            </div>
+          </div>
+          
+          <div class="floating-card card-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>
+            <div>
+              <div class="card-title">Top Rated</div>
+              <div class="card-subtitle">4.8 stars</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-section" class="contact-section-wrapper">
+  <div class="contact-container">
+    <div class="contact-content-grid">
+      <!-- Contact Form Side -->
+      <div class="contact-form-area">
+        <div class="contact-form-header">
+          <div class="header-accent-line"></div>
+          <h2 class="contact-headline">Get in Touch</h2>
+          <p class="contact-subheadline">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        </div>
+        
+        <form id="contactForm" class="contact-form">
+          <div class="form-group">
+            <label for="contactName" class="form-label">Full Name</label>
+            <input type="text" id="contactName" class="form-input" placeholder="John Doe" required>
+            <div class="input-accent-border"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="contactEmail" class="form-label">Email Address</label>
+            <input type="email" id="contactEmail" class="form-input" placeholder="john@example.com" required>
+            <div class="input-accent-border"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="contactSubject" class="form-label">Subject</label>
+            <input type="text" id="contactSubject" class="form-input" placeholder="How can we help you?" required>
+            <div class="input-accent-border"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="contactMessage" class="form-label">Message</label>
+            <textarea id="contactMessage" class="form-textarea" rows="5" placeholder="Tell us more about your inquiry..." required></textarea>
+            <div class="input-accent-border"></div>
+          </div>
+          
+          <button type="submit" class="contact-submit-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939"/></svg>
+            </span>
+            <div class="btn-glow"></div>
+          </button>
+        </form>
+      </div>
+      
+      <!-- Contact Info Side -->
+      <div class="contact-info-area">
+        <div class="contact-info-card">
+          <div class="info-card-bg"></div>
+          <div class="info-card-content">
+            <h3 class="info-card-title">Contact Information</h3>
+            <p class="info-card-subtitle">Reach out to us through any of these channels</p>
+            
+            <div class="contact-info-items">
+              <div class="contact-info-item">
+                <div class="info-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg>
+                </div>
+                <div class="info-text">
+                  <div class="info-label">Email</div>
+                  <div class="info-value">info@sucexpress.com</div>
+                </div>
+              </div>
+              
+              <div class="contact-info-item">
+                <div class="info-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg>
+                </div>
+                <div class="info-text">
+                  <div class="info-label">Phone</div>
+                  <div class="info-value">+234 (0) 906 614 5864</div>
+                </div>
+              </div>
+              
+              <div class="contact-info-item">
+                <div class="info-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zm.894.211v15M9 3.236v15"/></svg>
+                </div>
+                <div class="info-text">
+                  <div class="info-label">Office Address</div>
+                  <div class="info-value">123 Central Business District, Abuja, Nigeria</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="office-hours-section">
+              <h4 class="office-hours-title">Business Hours</h4>
+              <div class="office-hours-list">
+                <div class="hours-item">
+                  <span>Monday - Friday</span>
+                  <span class="hours-dots"></span>
+                  <span>8:00 AM - 6:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Saturday</span>
+                  <span class="hours-dots"></span>
+                  <span>9:00 AM - 2:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Sunday</span>
+                  <span class="hours-dots"></span>
+                  <span>Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="location-image-wrapper">
+          <img src="https://images.pexels.com/photos/3855622/pexels-photo-3855622.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Sucexpress Office Location" class="location-image">
+          <div class="location-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer id="footer-section" class="footer-wrapper">
+  <div class="footer-container">
+    <!-- Newsletter & Brand Section -->
+    <div class="footer-top-section">
+      <div class="footer-brand-area">
+      <div class="footer-logo">
+  <a href="https://sucexpress.com" class="footer-logo-link">
+    <img
+      src="https://sucexpress.com/sucexpress-logo-light.png"
+      alt="Sucexpress"
+      height="42"
+      class="footer-brand-logo"
+    />
+  </a>
+</div>
+
+        <p class="footer-brand-description">Leading the future of logistics with innovative freight solutions, trusted leasing options, and seamless delivery across Nigeria.</p>
+        
+        <div class="footer-social-section">
+          <div class="social-title">Follow Us</div>
+          <div class="footer-social-links">
+            <a href="#" class="social-link" aria-label="X (formerly Twitter)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+    <path
+      fill="currentColor"
+      d="M18.244 2H21.6l-7.36 8.41L22.8 22h-6.78l-5.3-6.94L4.96 22H1.6l7.88-9.01L1.2 2h6.95l4.78 6.29L18.244 2z"
+    />
+  </svg>
+</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></g></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"/></g></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-newsletter-area">
+        <h3 class="newsletter-title">Stay Updated</h3>
+        <p class="newsletter-description">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <div class="newsletter-input-wrapper">
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-submit-btn">
+              <span>Subscribe</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Footer Links Grid -->
+    <div class="footer-links-section">
+      <div class="footer-links-grid">
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Product</h4>
+          <ul class="footer-link-list">
+            <li><a href="freight-hailing" class="footer-link">Freight Hailing</a></li>
+            <li><a href="vehicle-leasing" class="footer-link">Vehicle Leasing</a></li>
+            <li><a href="logistics-solutions" class="footer-link">Logistics Solutions</a></li>
+            <li><a href="supply-chain" class="footer-link">Supply Chain</a></li>
+            <li><a href="fleet-management" class="footer-link">Fleet Management</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Company</h4>
+          <ul class="footer-link-list">
+            <li><a href="about" class="footer-link">About Us</a></li>
+            <li><a href="blog" class="footer-link">Blog</a></li>
+            <li><a href="careers" class="footer-link">Careers</a></li>
+            <li><a href="press" class="footer-link">Press</a></li>
+            <li><a href="partners" class="footer-link">Partners</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Support</h4>
+          <ul class="footer-link-list">
+            <li><a href="help-center" class="footer-link">Help Center</a></li>
+            <li><a href="contact" class="footer-link">Contact Us</a></li>
+            <li><a href="frequently-asked-questions" class="footer-link">FAQ</a></li>
+            <li><a href="documentation" class="footer-link">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-link-column">
+          <h4 class="footer-column-title">Legal</h4>
+          <ul class="footer-link-list">
+             <li><a href="privacy-notice" class="footer-link">Privacy Notice</a></li>
+            <li><a href="privacy-notice" class="mobile-app-privacy-policy">App Privacy</a></li>
+            <li><a href="terms-of-service" class="footer-link">Terms of Service</a></li>
+            <li><a href="cookie-policy" class="footer-link">Cookie Policy</a></li>
+            <li><a href="compliance" class="footer-link">Compliance</a></li>
+            <li><a href="licenses" class="footer-link">Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright-text">&copy;<script>document.write(new Date().getFullYear());</script> Swift Suce Africa Limited. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="https://appguts.com" class="footer-bottom-link">Designed by App Guts Limited</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Decorative Elements -->
+  <div class="footer-decoration-1"></div>
+  <div class="footer-decoration-2"></div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top-btn" aria-label="Back to top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l7-7l7 7m-7 7V5"/></svg>
+</button>
+
+<script src="js/main.js" defer></script>
+<script src="js/form-security.js" defer></script>
+</body>
+</html>
